@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DVPL Converter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 16L14 18L20 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>DVPL Converter</h1>
+      </div>
+      <div class="version">v1.0.0</div>
+    </header>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+      <button class="mode-btn active" data-mode="decrypt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="12" cy="8" r="1" fill="currentColor"/>
+        </svg>
+        Decrypt DVPL
+      </button>
+      <button class="mode-btn" data-mode="encrypt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+          <path d="M7 11V7C7 4.23858 9.23858 2 12 2C14.7614 2 17 4.23858 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Encrypt to DVPL
+      </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Drop Zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-zone-content">
+          <svg class="drop-icon" width="64" height="64" viewBox="0 0 24 24" fill="none">
+            <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h2>Drop files here</h2>
+          <p>or click to browse</p>
+          <div class="file-types" id="fileTypes">
+            Supported: .dvpl files
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Files -->
+      <div class="selected-files" id="selectedFiles" style="display: none;">
+        <div class="selected-files-header">
+          <h3>Selected Files (<span id="fileCount">0</span>)</h3>
+          <button class="btn-clear" id="btnClear">Clear All</button>
+        </div>
+        <div class="file-list" id="fileList"></div>
+      </div>
+
+      <!-- Options -->
+      <div class="options" id="options" style="display: none;">
+        <div class="option-group">
+          <label for="outputDir">Output Directory (optional)</label>
+          <div class="input-with-btn">
+            <input type="text" id="outputDir" placeholder="Same as input files" readonly>
+            <button class="btn-browse" id="btnBrowseOutput">Browse</button>
+          </div>
+        </div>
+
+        <div class="option-group" id="compressionOptions" style="display: none;">
+          <label for="compressionType">Compression Type</label>
+          <select id="compressionType">
+            <option value="2">LZ4_HC (Recommended)</option>
+            <option value="1">LZ4</option>
+            <option value="0">None</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions" id="actions" style="display: none;">
+        <button class="btn-primary" id="btnConvert">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Start Conversion
+        </button>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section" id="progressSection" style="display: none;">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Processing...</div>
+      </div>
+
+      <!-- Results -->
+      <div class="results" id="results" style="display: none;">
+        <div class="results-header">
+          <h3>Conversion Results</h3>
+          <button class="btn-clear" id="btnNewConversion">New Conversion</button>
+        </div>
+        <div class="results-list" id="resultsList"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>DVPL Converter - Encrypt and decrypt DVPL files with ease</p>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
